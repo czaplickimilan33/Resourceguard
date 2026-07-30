@@ -5,4 +5,4 @@
  * nie trzeba zmieniać w kodzie.
  */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://resourceguard.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://resourceguard.pl";

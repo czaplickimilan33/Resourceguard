@@ -1,6 +1,5 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Backpack,
   BookOpen,
   Brain,
   Building2,
@@ -11,7 +10,6 @@ import {
   HeartHandshake,
   HeartPulse,
   Home,
-  LayoutDashboard,
   ListChecks,
   PhoneCall,
   School,
@@ -32,12 +30,11 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { label: "Start", href: "#start" },
-  { label: "Problem", href: "#problem" },
-  { label: "Funkcje", href: "#features" },
   { label: "Tryb kryzysowy", href: "#crisis-mode" },
-  { label: "Dashboard", href: "#dashboard" },
+  { label: "Oddech", href: "#breathing" },
+  { label: "Telefony", href: "#help" },
+  { label: "Funkcje", href: "#features" },
   { label: "Misja", href: "#mission" },
-  { label: "Pomoc teraz", href: "#help" },
   { label: "Kontakt", href: "#contact" },
 ];
 
@@ -111,8 +108,8 @@ export const pillars: Pillar[] = [
   {
     icon: ShieldCheck,
     step: "03",
-    title: "Zabezpiecz się na później",
-    text: "Poradniki offline, kontakty awaryjne i dashboard gotowości — przygotowane wcześniej, dostępne wtedy, gdy są potrzebne.",
+    title: "Miej to pod ręką",
+    text: "Dodaj stronę do ekranu głównego, a kroki i numery zostaną na telefonie — również wtedy, gdy zabraknie zasięgu.",
   },
 ];
 
@@ -128,42 +125,32 @@ export const features: Feature[] = [
   {
     icon: Siren,
     title: "Tryb kryzysowy",
-    text: "Krótkie ścieżki działania dla sytuacji stresowych i nagłych.",
+    text: "Pięć sytuacji, w każdej trzy krótkie kroki. Zaznaczasz to, co już za Tobą.",
   },
   {
-    icon: HeartHandshake,
-    title: "Wsparcie psychiczne",
-    text: "Proste ćwiczenia uspokajające, uziemienie, oddech i pierwsza pomoc emocjonalna.",
-  },
-  {
-    icon: HeartPulse,
-    title: "Pierwsza pomoc",
-    text: "Podstawowe instrukcje dla laików, napisane prostym językiem.",
-  },
-  {
-    icon: Backpack,
-    title: "Survival i bezpieczeństwo",
-    text: "Praktyczne procedury przygotowania, ewakuacji, zapasów i oceny sytuacji.",
-  },
-  {
-    icon: WifiOff,
-    title: "Tryb offline",
-    text: "Najważniejsze instrukcje dostępne nawet wtedy, gdy internet zawodzi.",
+    icon: Wind,
+    title: "Ćwiczenie oddechowe",
+    text: "Prowadzony oddech 4–6 z widocznym licznikiem. Nie musisz nic liczyć w głowie.",
   },
   {
     icon: PhoneCall,
-    title: "Kontakty awaryjne",
-    text: "Miejsce na najważniejsze osoby, instytucje i numery pomocy.",
+    title: "Telefony zaufania",
+    text: "Całodobowe, bezpłatne linie wsparcia. Jedno kliknięcie i telefon dzwoni.",
   },
   {
-    icon: LayoutDashboard,
-    title: "Dashboard gotowości",
-    text: "Wizualny podgląd checklist, kontaktów, pobranych poradników i postępu przygotowania.",
+    icon: WifiOff,
+    title: "Działa offline",
+    text: "Po pierwszym otwarciu kroki i numery zostają na telefonie — także bez zasięgu.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Bez kont i śledzenia",
+    text: "Nie zakładasz konta i nie podajesz maila. Nie zbieramy o Tobie danych.",
   },
   {
     icon: BookOpen,
-    title: "Baza wiedzy",
-    text: "Krótkie, konkretne materiały bez nadmiaru informacji.",
+    title: "Prosty język",
+    text: "Krótkie zdania zamiast poradników — tak, żeby dało się to czytać w stresie.",
   },
 ];
 
@@ -222,9 +209,9 @@ export const crisisScenarios: CrisisScenario[] = [
     message:
       "Pobrane wcześniej poradniki i kontakty działają bez sieci. Nie potrzebujesz połączenia, żeby zrobić pierwszy krok.",
     steps: [
-      "Otwórz sekcję poradników offline — nie wymagają połączenia.",
-      "Sprawdź listę kontaktów awaryjnych zapisanych w aplikacji.",
-      "Jeśli potrzebujesz pomocy, spróbuj SMS — często dochodzi tam, gdzie połączenia głosowe nie działają.",
+      "Ta strona działa dalej — kroki i numery masz pod ręką bez połączenia.",
+      "Połączenia telefoniczne działają niezależnie od internetu. Możesz dzwonić.",
+      "Jeśli rozmowa się nie łączy, spróbuj SMS — często dochodzi przy słabym zasięgu.",
     ],
     reminder:
       "Połączenie z numerem alarmowym często działa nawet przy bardzo słabym zasięgu.",
@@ -254,42 +241,13 @@ export const crisisScenarios: CrisisScenario[] = [
     message:
       "Kilka minut przygotowania dziś to mniej chaosu w trudnym momencie.",
     steps: [
-      "Uzupełnij listę kontaktów awaryjnych — osoby i instytucje.",
-      "Pobierz podstawowe poradniki offline: pierwsza pomoc, dom, ewakuacja.",
-      "Przejdź jedną checklistę bezpieczeństwa i sprawdź swój poziom gotowości.",
+      "Zapisz w telefonie dwa numery: do bliskiej osoby i do linii wsparcia.",
+      "Dodaj tę stronę do ekranu głównego — zadziała też bez internetu.",
+      "Przećwicz oddech 4–6 raz teraz, na spokojnie. Łatwiej go wtedy powtórzyć.",
     ],
     reminder:
-      "Przygotowanie to proces. Dashboard pokaże, co warto uzupełnić w następnej kolejności.",
+      "Przygotowanie to proces. Wystarczy jedna rzecz dziś — reszta może poczekać.",
   },
-];
-
-/* ---------------------------------- Dashboard --------------------------------- */
-
-export interface DashboardStat {
-  label: string;
-  value: string;
-  percent: number;
-  tone: "accent" | "mint" | "lav" | "warn";
-  status: string;
-}
-
-export const readinessScore = 72;
-
-export const dashboardStats: DashboardStat[] = [
-  { label: "Kontakty awaryjne", value: "4/5", percent: 80, tone: "accent", status: "Prawie gotowe" },
-  { label: "Poradniki offline", value: "8 pobranych", percent: 100, tone: "mint", status: "Gotowe" },
-  { label: "Checklisty bezpieczeństwa", value: "11/16", percent: 69, tone: "accent", status: "W trakcie" },
-  { label: "Ćwiczenia uspokajające", value: "5 ukończonych", percent: 62, tone: "lav", status: "W trakcie" },
-  { label: "Plan domowy", value: "3 z 7 kroków", percent: 45, tone: "warn", status: "Do dokończenia" },
-];
-
-export const weeklyActivity = [35, 55, 40, 70, 50, 85, 60];
-
-export const dashboardChecklist = [
-  { label: "Numery alarmowe zapisane", done: true },
-  { label: "Apteczka sprawdzona", done: true },
-  { label: "Plan ewakuacji z domu", done: false },
-  { label: "Kopie ważnych dokumentów", done: false },
 ];
 
 /* ----------------------------------- Proces ----------------------------------- */
@@ -313,13 +271,13 @@ export const processSteps: ProcessStep[] = [
   },
   {
     step: "3",
-    title: "Korzystasz offline",
-    text: "Kluczowe materiały możesz mieć przygotowane wcześniej.",
+    title: "Uspokajasz oddech",
+    text: "Prowadzone ćwiczenie 4–6, jeśli tego teraz potrzebujesz.",
   },
   {
     step: "4",
-    title: "Budujesz gotowość",
-    text: "Dashboard pokazuje, co już masz zabezpieczone.",
+    title: "Dzwonisz, jeśli chcesz",
+    text: "Numery całodobowych linii wsparcia masz na tej samej stronie.",
   },
 ];
 
@@ -354,31 +312,6 @@ export const useCases: UseCase[] = [
   },
 ];
 
-/* ----------------------------------- Opinie ----------------------------------- */
-
-export interface Testimonial {
-  quote: string;
-  role: string;
-}
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Największą wartością jest prostota. W stresie nie chcę czytać długich poradników — chcę wiedzieć, co zrobić najpierw.",
-    role: "Uczeń",
-  },
-  {
-    quote:
-      "Uspokaja mnie to, że kontakty i procedury mamy przygotowane wcześniej. Dzieci wiedzą, gdzie ich szukać.",
-    role: "Rodzic",
-  },
-  {
-    quote:
-      "Krótkie, konkretne materiały to coś, czego brakuje w profilaktyce. Da się na nich oprzeć rozmowę z klasą.",
-    role: "Pedagog szkolny",
-  },
-];
-
 /* ---------------------------------- Wartości ---------------------------------- */
 
 export interface Value {
@@ -398,10 +331,10 @@ export const values: Value[] = [
 /* ----------------------------------- Kontakt ---------------------------------- */
 
 export const contactTypes = [
-  "Early access",
+  "Uwaga do treści",
   "Współpraca",
   "Szkoła / organizacja",
-  "Feedback",
+  "Zgłoszenie błędu",
   "Inne",
 ];
 
@@ -413,15 +346,15 @@ export interface ContactCard {
 export const contactCards: ContactCard[] = [
   {
     title: "Dla szkół i organizacji",
-    text: "Szukamy placówek zainteresowanych materiałami profilaktycznymi i pilotażem.",
+    text: "Strona jest darmowa i można ją swobodnie podawać dalej — na lekcji, w świetlicy, na tablicy ogłoszeń.",
   },
   {
-    title: "Dla osób testujących MVP",
-    text: "Dołącz do listy wczesnego dostępu i pomóż nam sprawdzić, co działa w praktyce.",
+    title: "Zauważyłeś błąd?",
+    text: "Nieaktualny numer albo zdanie, które brzmi źle w trudnym momencie — napisz. Poprawiam takie rzeczy od ręki.",
   },
   {
-    title: "Dla partnerów społecznych",
-    text: "Fundacje, instytucje i specjaliści — chętnie porozmawiamy o współpracy.",
+    title: "Dla specjalistów",
+    text: "Psycholodzy, pedagodzy i osoby z fundacji — jeśli coś tu wymaga korekty merytorycznej, chętnie posłucham.",
   },
 ];
 

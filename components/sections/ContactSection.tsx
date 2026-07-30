@@ -17,6 +17,8 @@ const initialForm = {
 type Status = "idle" | "sending" | "success" | "error";
 
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const CONTACT_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "czaplickimilan@gmail.com";
 
 const inputClasses =
   "w-full rounded-xl border border-white/10 bg-night/60 px-4 py-3 text-sm text-ink placeholder:text-mut/60 transition-colors focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/20";
@@ -28,10 +30,15 @@ export default function ContactSection() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    // Tryb demo — brak skonfigurowanego klucza Web3Forms
+    // Bez klucza Web3Forms wiadomość idzie klientem pocztowym,
+    // żeby formularz nigdy nie udawał wysyłki.
     if (!WEB3FORMS_KEY) {
+      const subject = `ResourceGuard — ${form.type}`;
+      const body = `${form.message}\n\n—\n${form.name}\n${form.email}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
       setStatus("success");
-      setForm(initialForm);
       return;
     }
 
@@ -67,8 +74,8 @@ export default function ContactSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
           eyebrow="Kontakt"
-          title="Dołącz do wczesnej listy ResourceGuard."
-          description="Napisz w sprawie współpracy, testów MVP albo zostaw feedback. Odpowiadamy na każdą wiadomość."
+          title="Coś tu wymaga poprawki? Napisz."
+          description="Nieaktualny numer, zdanie brzmiące źle w trudnym momencie, propozycja współpracy. To nie jest miejsce na pomoc w kryzysie — tam szybciej pomogą telefony zaufania powyżej."
         />
 
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
@@ -83,8 +90,8 @@ export default function ContactSection() {
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-mint" aria-hidden />
                   <p className="text-sm leading-relaxed text-ink">
                     {WEB3FORMS_KEY
-                      ? "Dzięki. Twoja wiadomość została wysłana — odezwiemy się na podany adres email."
-                      : "Dzięki. Twoja wiadomość została zapisana w wersji demonstracyjnej."}
+                      ? "Dzięki. Wiadomość została wysłana — odpowiem na podany adres email."
+                      : "Otworzyłem Twój program pocztowy z gotową wiadomością. Wyślij ją, żeby do mnie dotarła."}
                   </p>
                 </div>
               )}
@@ -97,7 +104,7 @@ export default function ContactSection() {
                   <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warn" aria-hidden />
                   <p className="text-sm leading-relaxed text-ink">
                     Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę
-                    albo napisz bezpośrednio na nasz adres email.
+                    albo napisz bezpośrednio na adres podany w stopce.
                   </p>
                 </div>
               )}
@@ -189,8 +196,8 @@ export default function ContactSection() {
                   </Button>
                   <p className="text-xs text-mut">
                     {WEB3FORMS_KEY
-                      ? "Twoje dane wykorzystamy wyłącznie do odpowiedzi na wiadomość. "
-                      : "To wersja demonstracyjna formularza. Dane nie są jeszcze wysyłane do serwera. "}
+                      ? "Twoje dane wykorzystam wyłącznie do odpowiedzi na wiadomość. "
+                      : "Formularz otworzy Twój program pocztowy — nic nie jest wysyłane w tle. "}
                     <a
                       href="/polityka-prywatnosci"
                       className="underline decoration-white/20 underline-offset-2 transition-colors hover:text-ink"

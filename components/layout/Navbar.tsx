@@ -89,8 +89,8 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden lg:block">
-          <Button href="#contact" size="md">
-            Dołącz do listy
+          <Button href="#help" size="md">
+            Telefony wsparcia
           </Button>
         </div>
 
@@ -134,8 +134,8 @@ export default function Navbar() {
                 </li>
               ))}
               <li className="pt-2">
-                <Button href="#contact" className="w-full" onClick={() => setOpen(false)}>
-                  Dołącz do listy
+                <Button href="#help" className="w-full" onClick={() => setOpen(false)}>
+                  Telefony wsparcia
                 </Button>
               </li>
             </ul>

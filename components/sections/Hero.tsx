@@ -1,23 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import {
-  CheckCircle2,
-  ChevronRight,
-  Circle,
-  Siren,
-  WifiOff,
-  Wind,
-} from "lucide-react";
+import { ChevronRight, PhoneCall, Siren, Wind, WifiOff } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import AnimatedBackground from "@/components/ui/AnimatedBackground";
-
-const checklist = [
-  { label: "Kontakty awaryjne", done: true },
-  { label: "Poradniki offline", done: true },
-  { label: "Plan domowy", done: false },
-];
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
@@ -36,16 +23,16 @@ export default function Hero() {
         {/* Copy */}
         <div>
           <motion.div {...fadeUp(0)}>
-            <Badge>Projekt wsparcia kryzysowego</Badge>
+            <Badge>Darmowe · bez konta · działa offline</Badge>
           </motion.div>
 
           <motion.h1
             {...fadeUp(0.1)}
             className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]"
           >
-            Spokojna pomoc, gdy sytuacja{" "}
+            Nie wiesz, co teraz zrobić?{" "}
             <span className="bg-gradient-to-r from-accent to-mint bg-clip-text text-transparent">
-              przestaje być spokojna.
+              Zacznij od jednego kroku.
             </span>
           </motion.h1>
 
@@ -53,17 +40,17 @@ export default function Hero() {
             {...fadeUp(0.2)}
             className="mt-6 max-w-xl text-lg leading-relaxed text-mut"
           >
-            ResourceGuard to cyfrowy system wsparcia kryzysowego, który łączy
-            proste instrukcje, pierwszą pomoc, wsparcie psychiczne i tryb
-            offline w jednej, przejrzystej aplikacji.
+            Wybierz sytuację, w której jesteś, a dostaniesz trzy krótkie kroki
+            zamiast ściany tekstu. Do tego prowadzony oddech i numery
+            całodobowych linii wsparcia. Wszystko na tej jednej stronie.
           </motion.p>
 
           <motion.div {...fadeUp(0.3)} className="mt-8 flex flex-wrap gap-3">
-            <Button href="#contact" size="lg">
-              Dołącz do listy
+            <Button href="#crisis-mode" size="lg">
+              Potrzebuję pomocy teraz
             </Button>
-            <Button href="#crisis-mode" variant="secondary" size="lg">
-              Zobacz tryb kryzysowy
+            <Button href="#breathing" variant="secondary" size="lg">
+              Uspokój oddech
               <ChevronRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                 aria-hidden
@@ -72,111 +59,90 @@ export default function Hero() {
           </motion.div>
 
           <motion.p {...fadeUp(0.4)} className="mt-5 text-xs text-mut">
-            W sytuacji bezpośredniego zagrożenia zawsze kontaktuj się z lokalnym
-            numerem alarmowym.
+            Ta strona nie zastępuje pomocy medycznej, psychologicznej ani służb
+            ratunkowych.
           </motion.p>
         </div>
 
-        {/* App mockup */}
+        {/* Szybki dostęp — realne numery, nie makieta */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 32, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
           className="relative mx-auto w-full max-w-sm"
         >
-          {/* Floating breath card */}
-          <div className="absolute -left-10 top-16 hidden rounded-xl border border-white/10 bg-card-deep/90 px-4 py-3 shadow-xl backdrop-blur sm:flex sm:items-center sm:gap-3">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-mint/15 text-mint">
-              <Wind className="h-4 w-4" aria-hidden />
-            </span>
-            <div>
-              <p className="text-xs font-medium text-ink">Oddech 4–6</p>
-              <p className="text-[11px] text-mut">Ćwiczenie uspokajające</p>
-            </div>
-          </div>
-
           <div className="rounded-3xl border border-white/10 bg-card-deep/80 p-5 shadow-2xl backdrop-blur">
-            {/* Status */}
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 rounded-full border border-mint/25 bg-mint/10 px-3 py-1 text-xs font-medium text-mint">
-                <span className="dot-pulse h-2 w-2 rounded-full bg-mint" aria-hidden />
-                Tryb spokojny aktywny
+            <p className="text-xs font-medium uppercase tracking-wider text-mut">
+              Zadzwoń teraz
+            </p>
+
+            <a
+              href="tel:112"
+              className="mt-3 flex items-center gap-3 rounded-2xl border border-warn/25 bg-warn/8 p-4 transition-colors hover:border-warn/45"
+            >
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warn/15 text-warn">
+                <Siren className="h-5 w-5" aria-hidden />
               </span>
-              <span className="text-[11px] text-mut">ResourceGuard</span>
-            </div>
+              <span className="min-w-0">
+                <span className="block text-lg font-semibold text-ink">112</span>
+                <span className="block text-[11px] leading-snug text-mut">
+                  Zagrożenie życia lub zdrowia
+                </span>
+              </span>
+            </a>
 
-            {/* Readiness */}
-            <div className="mt-5 rounded-2xl border border-white/8 bg-card p-4">
-              <div className="flex items-end justify-between">
-                <p className="text-xs text-mut">Poziom przygotowania</p>
-                <p className="text-2xl font-semibold text-ink">72%</p>
-              </div>
-              <div
-                className="mt-3 h-2 overflow-hidden rounded-full bg-white/8"
-                role="img"
-                aria-label="Poziom przygotowania: 72 procent"
+            <a
+              href="tel:116111"
+              className="mt-2.5 flex items-center gap-3 rounded-2xl border border-mint/20 bg-mint/8 p-4 transition-colors hover:border-mint/40"
+            >
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mint/15 text-mint">
+                <PhoneCall className="h-5 w-5" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-lg font-semibold text-ink">
+                  116 111
+                </span>
+                <span className="block text-[11px] leading-snug text-mut">
+                  Dzieci i młodzież · 24/7 · bezpłatny
+                </span>
+              </span>
+            </a>
+
+            <a
+              href="tel:116123"
+              className="mt-2.5 flex items-center gap-3 rounded-2xl border border-white/8 bg-card p-4 transition-colors hover:border-white/20"
+            >
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5 text-mut">
+                <PhoneCall className="h-5 w-5" aria-hidden />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-lg font-semibold text-ink">
+                  116 123
+                </span>
+                <span className="block text-[11px] leading-snug text-mut">
+                  Dorośli w kryzysie · 24/7 · bezpłatny
+                </span>
+              </span>
+            </a>
+
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <a
+                href="#breathing"
+                className="flex items-center gap-2 rounded-xl border border-white/8 bg-card p-3 text-xs text-mut transition-colors hover:border-accent/30 hover:text-ink"
               >
-                <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-accent to-mint"
-                  initial={reduceMotion ? { width: "72%" } : { width: 0 }}
-                  animate={{ width: "72%" }}
-                  transition={{ duration: 1.1, delay: 0.7, ease: "easeOut" }}
-                />
-              </div>
+                <Wind className="h-4 w-4 shrink-0 text-accent" aria-hidden />
+                Oddech 4–6
+              </a>
+              <span className="flex items-center gap-2 rounded-xl border border-white/8 bg-card p-3 text-xs text-mut">
+                <WifiOff className="h-4 w-4 shrink-0 text-mut" aria-hidden />
+                Działa offline
+              </span>
             </div>
 
-            {/* Checklist */}
-            <div className="mt-3 rounded-2xl border border-white/8 bg-card p-4">
-              <p className="text-xs font-medium text-ink">Checklista awaryjna</p>
-              <ul className="mt-3 space-y-2.5">
-                {checklist.map((item) => (
-                  <li key={item.label} className="flex items-center gap-2.5 text-xs">
-                    {item.done ? (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-mint" aria-hidden />
-                    ) : (
-                      <Circle className="h-4 w-4 shrink-0 text-mut/50" aria-hidden />
-                    )}
-                    <span className={item.done ? "text-ink" : "text-mut"}>
-                      {item.label}
-                    </span>
-                    {!item.done && (
-                      <span className="ml-auto rounded-full bg-warn/10 px-2 py-0.5 text-[10px] text-warn">
-                        do uzupełnienia
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Crisis card + offline */}
-            <div className="mt-3 grid grid-cols-1 gap-3">
-              <div className="flex items-center gap-3 rounded-2xl border border-accent/20 bg-accent/8 p-4">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
-                  <Siren className="h-4 w-4" aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-ink">Tryb kryzysowy</p>
-                  <p className="truncate text-[11px] text-mut">
-                    Krótkie kroki na trudny moment
-                  </p>
-                </div>
-                <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-mut" aria-hidden />
-              </div>
-
-              <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-card p-4">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-mut">
-                  <WifiOff className="h-4 w-4" aria-hidden />
-                </span>
-                <p className="text-xs text-mut">
-                  <span className="font-medium text-ink">8 poradników</span>{" "}
-                  dostępnych offline
-                </p>
-                <span className="ml-auto rounded-full bg-mint/10 px-2 py-0.5 text-[10px] text-mint">
-                  Gotowe
-                </span>
-              </div>
-            </div>
+            <p className="mt-4 text-[11px] leading-relaxed text-mut">
+              Połączenia z numerami alarmowymi i liniami wsparcia działają bez
+              internetu.
+            </p>
           </div>
         </motion.div>
       </div>

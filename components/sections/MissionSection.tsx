@@ -18,26 +18,28 @@ export default function MissionSection() {
           <Reveal>
             <div className="space-y-5 text-base leading-relaxed text-mut">
               <p>
-                ResourceGuard powstaje z prostego założenia: w kryzysie człowiek
+                ResourceGuard powstał z prostego założenia: w kryzysie człowiek
                 nie potrzebuje chaosu. Potrzebuje prostych kroków, spokoju
                 i dostępu do najważniejszych informacji.
               </p>
               <p>
-                Dlatego projektujemy każdy ekran tak, żeby był zrozumiały wtedy,
-                kiedy głowa nie działa idealnie. Krótkie instrukcje zamiast
-                długich artykułów. Jeden krok na raz zamiast wszystkiego naraz.
-                Informacje dostępne offline, bo sieć potrafi zawieść w
-                najmniej odpowiednim momencie.
+                Dlatego każdy ekran jest zrobiony tak, żeby dało się go
+                zrozumieć wtedy, kiedy głowa nie działa idealnie. Krótkie kroki
+                zamiast długich artykułów. Jeden krok na raz zamiast wszystkiego
+                naraz. Działanie offline, bo sieć potrafi zawieść w najmniej
+                odpowiednim momencie.
               </p>
               <p>
-                Równie ważne są granice. ResourceGuard pomaga się przygotować
-                i uporządkować pierwsze kroki — ale nie diagnozuje, nie leczy
-                i nie zastępuje specjalistów. To narzędzie edukacyjne
-                i wspierające, nie służba ratunkowa.
+                Równie ważne są granice. Tę stronę zrobiła jedna osoba — student,
+                nie psycholog ani ratownik. Kroki, które tu znajdziesz, mają
+                pomóc zacząć, a nie zastąpić rozmowy ze specjalistą. Strona nie
+                stawia diagnozy, nie leczy i nie jest służbą ratunkową. Numery
+                obok obsługują ludzie, którzy są do tego przygotowani — i to
+                oni pomogą Ci lepiej niż jakakolwiek strona.
               </p>
               <div className="pt-2">
                 <Button href="#contact" variant="secondary">
-                  Napisz w sprawie współpracy
+                  Zgłoś poprawkę lub napisz
                 </Button>
               </div>
             </div>

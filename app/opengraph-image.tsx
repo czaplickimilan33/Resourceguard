@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ResourceGuard — cyfrowe wsparcie w sytuacjach kryzysowych";
+export const alt = "ResourceGuard — pierwszy krok, gdy jest ciężko";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -61,8 +61,8 @@ export default function OpengraphImage() {
             lineHeight: 1.4,
           }}
         >
-          Proste instrukcje, pierwsza pomoc, wsparcie psychiczne i tryb offline
-          w jednej, przejrzystej aplikacji.
+          Krótkie kroki na trudny moment, prowadzony oddech i całodobowe
+          telefony zaufania. Za darmo, bez konta, działa offline.
         </div>
         <div
           style={{

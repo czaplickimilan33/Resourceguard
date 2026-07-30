@@ -18,19 +18,19 @@ export default function CTASection() {
             />
             <div className="relative mx-auto max-w-2xl">
               <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Zbudujmy system pomocy, który naprawdę da się użyć w stresie.
+                Dodaj tę stronę do ekranu głównego.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-mut sm:text-lg">
-                ResourceGuard zaczyna od prostego celu: mniej chaosu, więcej
-                jasnych kroków i spokojniejszy dostęp do najważniejszych
-                informacji.
+                Zajmuje to kilka sekund, a w trudnym momencie nie trzeba niczego
+                szukać. Kroki i numery zostają na telefonie — także bez zasięgu.
+                W przeglądarce wybierz menu, a potem „Dodaj do ekranu głównego”.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Button href="#contact" size="lg">
-                  Dołącz do listy
+                <Button href="#crisis-mode" size="lg">
+                  Wróć do trybu kryzysowego
                 </Button>
-                <Button href="#crisis-mode" variant="secondary" size="lg">
-                  Zobacz demo trybu kryzysowego
+                <Button href="#help" variant="secondary" size="lg">
+                  Telefony wsparcia
                   <ChevronRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                     aria-hidden

@@ -43,11 +43,13 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2>2. Jakie dane zbieramy i po co</h2>
           <p className="mt-2">
-            Jedyne dane osobowe, które zbieramy, to dane przekazane
-            dobrowolnie przez formularz kontaktowy: imię, adres email oraz
-            treść wiadomości. Wykorzystujemy je wyłącznie w celu odpowiedzi
-            na wiadomość oraz — jeśli wybrano opcję „Early access” — do
-            poinformowania o rozwoju projektu ResourceGuard. Podstawą
+            Korzystanie ze strony nie wymaga podania żadnych danych. Tryb
+            kryzysowy, ćwiczenie oddechowe i numery telefonów działają bez
+            logowania, a Twoje kliknięcia w kroki zostają wyłącznie w
+            przeglądarce i nigdzie nie są wysyłane. Jedyne dane osobowe, jakie
+            możemy otrzymać, to te przekazane dobrowolnie przez formularz
+            kontaktowy: imię, adres email oraz treść wiadomości.
+            Wykorzystujemy je wyłącznie w celu odpowiedzi na wiadomość. Podstawą
             przetwarzania jest zgoda wyrażona przez wysłanie formularza
             (art. 6 ust. 1 lit. a RODO) oraz prawnie uzasadniony interes
             administratora polegający na prowadzeniu korespondencji

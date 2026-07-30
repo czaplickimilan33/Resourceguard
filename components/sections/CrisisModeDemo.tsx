@@ -36,8 +36,8 @@ export default function CrisisModeDemo() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
           eyebrow="Tryb kryzysowy"
-          title="Zobacz, jak wygląda pomoc w praktyce."
-          description="Wybierz sytuację, a ResourceGuard pokaże krótką, spokojną ścieżkę działania. Bez ściany tekstu — najpierw najważniejszy krok."
+          title="Wybierz to, co pasuje do teraz."
+          description="Dostaniesz trzy krótkie kroki zamiast ściany tekstu. Nie musisz zrobić wszystkich — wystarczy pierwszy."
         />
 
         <div className="grid gap-4 rounded-3xl border border-white/8 bg-night/60 p-4 sm:p-6 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-6 lg:p-8">
@@ -175,8 +175,7 @@ export default function CrisisModeDemo() {
                   })}
                 </ol>
                 <p className="mt-3 text-xs text-mut">
-                  Kliknij krok, żeby oznaczyć go jako wykonany — tak działa to w
-                  aplikacji.
+                  Kliknij krok, żeby oznaczyć go jako zrobiony.
                 </p>
 
                 <div className="mt-5 flex items-start gap-3 rounded-xl border border-warn/25 bg-warn/8 p-4">
@@ -187,9 +186,9 @@ export default function CrisisModeDemo() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Button href="#contact">Dołącz do listy</Button>
-                  <Button href="#features" variant="ghost">
-                    Zobacz wszystkie funkcje
+                  <Button href="#help">Zadzwoń po wsparcie</Button>
+                  <Button href="#breathing" variant="ghost">
+                    Uspokój oddech
                     <ChevronRight
                       className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                       aria-hidden
